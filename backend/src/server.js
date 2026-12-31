@@ -2,7 +2,6 @@ import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import { initSchema, query } from './db/index.js';
-import { seedDatabase } from './seed.js';
 import dashboardRoutes from './routes/dashboard.js';
 import posRoutes from './routes/pos.js';
 import hppRoutes from './routes/hpp.js';
@@ -25,9 +24,24 @@ async function ensureInitialized() {
   if (!initPromise) {
     initPromise = (async () => {
       await initSchema();
+      await query(
+        `INSERT INTO pengguna_admin (nama, email, kata_sandi, peran)
+         VALUES ($1, $2, $3, $4)
+         ON CONFLICT (email) DO NOTHING`,
+        [
+          'Admin rumahsablon.2012',
+          process.env.ADMIN_EMAIL || 'admin@rumahsablon2012.id',
+          process.env.ADMIN_PASSWORD || 'sablon2012',
+          'Pemilik / Admin Workshop',
+        ]
+      );
       const { rows } = await query('SELECT COUNT(*)::int AS cnt FROM akun_kas');
       if (rows[0].cnt === 0) {
-        await seedDatabase();
+        await query(
+          `INSERT INTO akun_kas (nama, jenis_akun, saldo)
+           VALUES ('Bank BCA Operasional', 'BANK', 0),
+                  ('Kas Tunai Workshop', 'TUNAI', 0)`
+        );
       }
     })().catch((err) => {
       initPromise = null;
