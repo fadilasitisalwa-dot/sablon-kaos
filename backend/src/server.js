@@ -75,7 +75,28 @@ app.use('/api/reports', reportsRoutes);
 
 app.use((err, req, res, next) => {
   console.error(err);
-  res.status(500).json({ error: 'Terjadi kesalahan pada server rumahsablon.2012' });
+  const msg = String(err?.message || '');
+  const isDbError =
+    err?.code === 'ECONNREFUSED' ||
+    err?.code === 'ENOTFOUND' ||
+    err?.code === 'ETIMEDOUT' ||
+    msg.includes('connect') ||
+    msg.includes('timeout') ||
+    msg.includes('database') ||
+    msg.includes('SASL') ||
+    msg.includes('SSL');
+
+  if (isDbError) {
+    return res.status(503).json({
+      code: 'DB_UNAVAILABLE',
+      error: 'Server database Supabase sedang tidak aktif atau gagal terhubung.',
+      detail: msg,
+    });
+  }
+
+  res.status(500).json({
+    error: msg || 'Terjadi kesalahan pada server rumahsablon.2012',
+  });
 });
 
 if (!process.env.VERCEL) {

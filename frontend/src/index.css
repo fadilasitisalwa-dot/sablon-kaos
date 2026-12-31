@@ -19,24 +19,26 @@
   font-variant-numeric: tabular-nums;
 }
 
-.btn-primary {
-  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#1C30A3] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#243BBF] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
-}
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#1C30A3] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#243BBF] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
 
-.btn-secondary {
-  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-[#CBD5E1] bg-white px-4 py-2.5 text-sm font-semibold text-[#0E1A5C] transition-all hover:border-[#1C30A3] hover:bg-[#EEF2FF]/60 active:scale-[0.98];
-}
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-[#CBD5E1] bg-white px-4 py-2.5 text-sm font-semibold text-[#0E1A5C] transition-all hover:border-[#1C30A3] hover:bg-[#EEF2FF]/60 active:scale-[0.98];
+  }
 
-.card-modern {
-  @apply rounded-2xl border border-[#E2E8F0] bg-white shadow-[0_4px_20px_-2px_rgba(28,48,163,0.06)];
-}
+  .card-modern {
+    @apply rounded-2xl border border-[#E2E8F0] bg-white shadow-[0_4px_20px_-2px_rgba(28,48,163,0.06)];
+  }
 
-.card-hero-dark {
-  @apply rounded-3xl bg-[#1C30A3] text-white shadow-[0_14px_34px_-6px_rgba(28,48,163,0.38)];
-}
+  .card-hero-dark {
+    @apply rounded-3xl bg-[#1C30A3] text-white shadow-[0_14px_34px_-6px_rgba(28,48,163,0.38)];
+  }
 
-.input-modern {
-  @apply w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-[#0E1A5C] placeholder:text-[#94A3B8] transition-colors focus:border-[#1C30A3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1C30A3]/15;
+  .input-modern {
+    @apply w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-[#0E1A5C] placeholder:text-[#94A3B8] transition-colors focus:border-[#1C30A3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1C30A3]/15;
+  }
 }
 
 @keyframes marquee-scroll {

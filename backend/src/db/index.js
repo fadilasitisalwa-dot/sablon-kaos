@@ -24,6 +24,7 @@ const isLocalDb =
 const pool = new Pool({
   connectionString,
   ssl: isLocalDb ? false : { rejectUnauthorized: false },
+  connectionTimeoutMillis: 6000,
 });
 
 export async function query(text, params = []) {
