@@ -1,0 +1,72 @@
+import express from 'express';
+import cors from 'cors';
+import dotenv from 'dotenv';
+import { initSchema, query } from './db/index.js';
+import { seedDatabase } from './seed.js';
+import dashboardRoutes from './routes/dashboard.js';
+import posRoutes from './routes/pos.js';
+import hppRoutes from './routes/hpp.js';
+import expensesRoutes from './routes/expenses.js';
+import inventoryRoutes from './routes/inventory.js';
+import cashAccountsRoutes from './routes/cashAccounts.js';
+import authRoutes from './routes/auth.js';
+import reportsRoutes from './routes/reports.js';
+
+dotenv.config();
+
+const app = express();
+const PORT = process.env.PORT || 4000;
+
+app.use(cors());
+app.use(express.json());
+
+app.get('/api/health', async (req, res) => {
+  try {
+    await query('SELECT 1');
+    res.json({
+      status: 'OK',
+      database: 'PostgreSQL',
+      service: 'rumahsablon.2012-api',
+      timestamp: new Date().toISOString(),
+    });
+  } catch (err) {
+    res.status(500).json({
+      status: 'ERROR',
+      database: 'PostgreSQL',
+      error: err.message,
+    });
+  }
+});
+
+app.use('/api/auth', authRoutes);
+app.use('/api/dashboard', dashboardRoutes);
+app.use('/api/pos', posRoutes);
+app.use('/api/hpp', hppRoutes);
+app.use('/api/expenses', expensesRoutes);
+app.use('/api/inventory', inventoryRoutes);
+app.use('/api/cash-accounts', cashAccountsRoutes);
+app.use('/api/reports', reportsRoutes);
+
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).json({ error: 'Terjadi kesalahan pada server rumahsablon.2012' });
+});
+
+async function startServer() {
+  try {
+    await initSchema();
+    const { rows } = await query('SELECT COUNT(*)::int AS cnt FROM akun_kas');
+    if (rows[0].cnt === 0) {
+      await seedDatabase();
+    }
+    app.listen(PORT, () => {
+      console.log(`rumahsablon.2012 API (PostgreSQL) berjalan di http://localhost:${PORT}`);
+    });
+  } catch (err) {
+    console.error('Gagal menghubungkan ke PostgreSQL:', err.message);
+    console.error('Pastikan PostgreSQL berjalan dan DATABASE_URL di backend/.env sudah sesuai.');
+    process.exit(1);
+  }
+}
+
+startServer();
