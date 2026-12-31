@@ -278,9 +278,11 @@ export default function ReportsTab() {
           <div className="flex flex-col justify-between gap-4 border-b-2 border-[#1C30A3] pb-5 sm:flex-row sm:items-end">
             <div>
               <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1C30A3] font-mono text-xs font-bold text-white">
-                  RS
-                </span>
+                <img
+                  src="/logo-rumahsablon.jpg"
+                  alt="Logo rumahsablon.2012"
+                  className="h-9 w-9 rounded-xl object-contain bg-[#1a1818]"
+                />
                 <div>
                   <h3 className="font-display text-xl font-bold text-[#0E1A5C]">
                     rumahsablon.2012 — Sablon Manual Bandung
@@ -440,7 +442,7 @@ export default function ReportsTab() {
                       </tr>
                     ) : (
                       report.payments.map((p) => (
-                        <tr key={p.id}>
+                        <tr key={`${p.source || 'PO'}-${p.id}`}>
                           <td className="font-mono-num whitespace-nowrap px-3 py-2 text-[#64748B]">
                             {formatDate(p.payment_date)}
                           </td>

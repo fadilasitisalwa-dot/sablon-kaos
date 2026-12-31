@@ -38,16 +38,33 @@ router.get('/financial', async (req, res, next) => {
     const { months = '1', endMonth } = req.query;
     const { count, startDate, endDate, monthKeys } = getMonthRange(months, endMonth);
 
-    const { rows: payments } = await query(
+    const { rows: poPayments } = await query(
       `SELECT p.id, p.nominal AS amount, p.jenis_pembayaran AS payment_type,
               p.tanggal_bayar AS payment_date, p.catatan AS notes,
-              po.kode_po AS po_code, po.nama_klien AS client_name, c.nama AS account_name
+              po.kode_po AS po_code, po.nama_klien AS client_name, c.nama AS account_name,
+              'PO' AS source
        FROM pembayaran_po p
        JOIN orderan_po po ON po.id = p.po_id
        JOIN akun_kas c ON c.id = p.akun_kas_id
        WHERE p.tanggal_bayar >= $1 AND p.tanggal_bayar <= $2
        ORDER BY p.tanggal_bayar DESC, p.id DESC`,
       [startDate, endDate]
+    );
+
+    const { rows: manualIncomes } = await query(
+      `SELECT m.id, m.nominal AS amount, m.kategori AS payment_type,
+              m.tanggal_pemasukan AS payment_date, m.catatan AS notes,
+              'MANUAL' AS po_code, m.keterangan AS client_name, c.nama AS account_name,
+              'MANUAL' AS source
+       FROM pemasukan_manual m
+       JOIN akun_kas c ON c.id = m.akun_kas_id
+       WHERE m.tanggal_pemasukan >= $1 AND m.tanggal_pemasukan <= $2
+       ORDER BY m.tanggal_pemasukan DESC, m.id DESC`,
+      [startDate, endDate]
+    );
+
+    const payments = [...poPayments, ...manualIncomes].sort((a, b) =>
+      a.payment_date < b.payment_date ? 1 : a.payment_date > b.payment_date ? -1 : b.id - a.id
     );
 
     const { rows: expenses } = await query(

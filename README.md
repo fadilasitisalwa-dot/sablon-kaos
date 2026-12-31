@@ -33,7 +33,7 @@ npm run seed
 npm run dev
 ```
 Backend akan berjalan di `http://localhost:4000`.
-> `npm run seed` otomatis membuat seluruh tabel PostgreSQL (`src/db/schema.sql`) dan mengisi data contoh workshop Bandung (akun admin, kas BCA/tunai, 6 PO komunitas, 4 batch HPP, 7 pengeluaran, dan 9 item stok gudang).
+> `npm run seed` otomatis membuat seluruh tabel PostgreSQL (`src/db/schema.sql`) dan mengisi data contoh workshop Bandung (akun admin, kas Bank Digital/tunai, 6 PO komunitas, 4 batch HPP, 7 pengeluaran, dan 9 item stok gudang).
 
 ### 3. Jalankan Frontend (`/frontend`)
 Buka terminal kedua (bersamaan dengan backend):

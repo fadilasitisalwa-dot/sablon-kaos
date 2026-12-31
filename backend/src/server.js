@@ -6,6 +6,7 @@ import dashboardRoutes from './routes/dashboard.js';
 import posRoutes from './routes/pos.js';
 import hppRoutes from './routes/hpp.js';
 import expensesRoutes from './routes/expenses.js';
+import incomesRoutes from './routes/incomes.js';
 import inventoryRoutes from './routes/inventory.js';
 import cashAccountsRoutes from './routes/cashAccounts.js';
 import authRoutes from './routes/auth.js';
@@ -39,8 +40,13 @@ async function ensureInitialized() {
       if (rows[0].cnt === 0) {
         await query(
           `INSERT INTO akun_kas (nama, jenis_akun, saldo)
-           VALUES ('Bank BCA Operasional', 'BANK', 0),
+           VALUES ('Bank Digital', 'BANK', 0),
                   ('Kas Tunai Workshop', 'TUNAI', 0)`
+        );
+      } else {
+        await query(
+          `UPDATE akun_kas SET nama = 'Bank Digital', diperbarui_pada = NOW()
+           WHERE nama = 'Bank BCA Operasional'`
         );
       }
     })().catch((err) => {
@@ -83,6 +89,7 @@ app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/pos', posRoutes);
 app.use('/api/hpp', hppRoutes);
 app.use('/api/expenses', expensesRoutes);
+app.use('/api/incomes', incomesRoutes);
 app.use('/api/inventory', inventoryRoutes);
 app.use('/api/cash-accounts', cashAccountsRoutes);
 app.use('/api/reports', reportsRoutes);

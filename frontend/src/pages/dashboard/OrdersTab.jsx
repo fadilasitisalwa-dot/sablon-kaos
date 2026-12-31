@@ -539,7 +539,7 @@ export default function OrdersTab({ cashAccounts, onDataChanged }) {
               value={payForm.notes}
               onChange={(e) => setPayForm({ ...payForm, notes: e.target.value })}
               className="input-modern"
-              placeholder="Misal: Transfer BCA a.n. Ketua Panitia"
+              placeholder="Misal: Transfer Bank Digital a.n. Ketua Panitia"
             />
           </div>
 

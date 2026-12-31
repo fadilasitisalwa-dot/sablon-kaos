@@ -30,7 +30,7 @@ export async function resetDatabaseToZero() {
     await client.query(`
       INSERT INTO akun_kas (nama, jenis_akun, saldo)
       VALUES
-        ('Bank BCA Operasional', 'BANK', 0),
+        ('Bank Digital', 'BANK', 0),
         ('Kas Tunai Workshop', 'TUNAI', 0)
     `);
   });

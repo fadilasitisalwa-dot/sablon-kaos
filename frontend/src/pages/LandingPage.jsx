@@ -37,9 +37,11 @@ export default function LandingPage() {
       <header className="sticky top-0 z-30 border-b border-[#E2E8F0] bg-white/95 backdrop-blur-sm">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
           <Link to="/" className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1C30A3] font-mono text-xs font-bold text-white shadow-sm">
-              RS
-            </span>
+            <img
+              src="/logo-rumahsablon.jpg"
+              alt="Logo rumahsablon.2012"
+              className="h-9 w-9 rounded-xl object-contain bg-[#1a1818] shadow-sm"
+            />
             <div>
               <span className="font-display text-lg font-bold tracking-tight text-[#0E1A5C]">
                 rumahsablon.2012
@@ -209,9 +211,11 @@ export default function LandingPage() {
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
           <div className="flex flex-col items-center justify-center py-4 text-center lg:col-span-5">
             <div className="flex items-center gap-6">
-              <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-[#1C30A3] font-display text-2xl font-bold text-white shadow-md">
-                RS
-              </div>
+              <img
+                src="/logo-rumahsablon.jpg"
+                alt="Logo rumahsablon.2012"
+                className="h-20 w-20 rounded-2xl object-contain bg-[#1a1818] shadow-md"
+              />
               <Handshake className="h-7 w-7 text-[#1C30A3]" />
               <img
                 src="/digitech-logo.png"
@@ -243,21 +247,13 @@ export default function LandingPage() {
               Bandung.
             </p>
 
-            <div className="mt-6 grid grid-cols-1 gap-6 border-t border-[#CBD5E1]/70 pt-5 sm:grid-cols-2">
+            <div className="mt-6 border-t border-[#CBD5E1]/70 pt-5">
               <div>
                 <div className="font-mono text-xs font-bold uppercase tracking-wider text-[#1C30A3]">
                   Riset &amp; Sistem Digital
                 </div>
                 <p className="mt-1 text-sm text-[#475569]">
                   Implementasi pencatatan arus kas, HPP otomatis, dan kontrol stok berbasis web.
-                </p>
-              </div>
-              <div>
-                <div className="font-mono text-xs font-bold uppercase tracking-wider text-[#1C30A3]">
-                  Produksi &amp; Magang
-                </div>
-                <p className="mt-1 text-sm text-[#475569]">
-                  Pengadaan merchandise kampus dan pembinaan talenta manajemen workshop.
                 </p>
               </div>
             </div>

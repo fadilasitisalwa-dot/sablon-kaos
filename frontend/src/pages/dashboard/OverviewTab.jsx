@@ -182,12 +182,16 @@ export default function OverviewTab({ summary, onNavigateTab }) {
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#CCFBF1] text-[#0F766E]">
                 <Landmark className="h-5 w-5" />
               </div>
-              <span className="rounded-full bg-[#CCFBF1] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#0F766E]">
-                BULAN INI
-              </span>
+              <button
+                type="button"
+                onClick={() => onNavigateTab('incomes')}
+                className="text-xs font-semibold text-[#0F766E] hover:underline"
+              >
+                + Catat Masuk →
+              </button>
             </div>
             <div className="mt-4">
-              <div className="text-xs font-medium text-[#64748B]">Uang Masuk (DP &amp; Lunas)</div>
+              <div className="text-xs font-medium text-[#64748B]">Uang Masuk (PO &amp; Manual)</div>
               <div className="font-mono-num mt-1 text-2xl font-bold text-[#0F766E]">
                 {formatRupiah(executive.monthlyIncomeTotal)}
               </div>

@@ -45,7 +45,7 @@ export async function seedDatabase() {
     const bcaRes = await client.query(
       `INSERT INTO akun_kas (nama, jenis_akun, saldo)
        VALUES ($1, $2, $3) RETURNING id`,
-      ['Bank BCA Operasional', 'BANK', 18450000]
+      ['Bank Digital', 'BANK', 18450000]
     );
     const cashRes = await client.query(
       `INSERT INTO akun_kas (nama, jenis_akun, saldo)

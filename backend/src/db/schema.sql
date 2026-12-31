@@ -108,8 +108,25 @@ CREATE TABLE IF NOT EXISTS stok_gudang (
   diperbarui_pada TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+-- 8. TABEL PEMASUKAN MANUAL (ARUS MASUK NON-PO / MANUAL)
+-- Digunakan untuk mencatat pemasukan manual oleh admin (penjualan langsung,
+-- jasa desain, suntikan modal, atau pemasukan lain di luar pembayaran PO)
+-- yang otomatis menambah saldo akun_kas.
+CREATE TABLE IF NOT EXISTS pemasukan_manual (
+  id SERIAL PRIMARY KEY,
+  keterangan VARCHAR(200) NOT NULL,
+  kategori VARCHAR(100) NOT NULL,
+  nominal BIGINT NOT NULL,
+  akun_kas_id INTEGER NOT NULL REFERENCES akun_kas(id),
+  tanggal_pemasukan VARCHAR(10) NOT NULL,
+  catatan TEXT DEFAULT '',
+  dibuat_pada TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
 -- Indeks untuk mempercepat pencarian laporan keuangan dan filter stok
 CREATE INDEX IF NOT EXISTS idx_pembayaran_po_tanggal ON pembayaran_po(tanggal_bayar);
 CREATE INDEX IF NOT EXISTS idx_pengeluaran_tanggal ON pengeluaran(tanggal_pengeluaran);
 CREATE INDEX IF NOT EXISTS idx_pengeluaran_kategori ON pengeluaran(kategori);
+CREATE INDEX IF NOT EXISTS idx_pemasukan_manual_tanggal ON pemasukan_manual(tanggal_pemasukan);
+CREATE INDEX IF NOT EXISTS idx_pemasukan_manual_kategori ON pemasukan_manual(kategori);
 CREATE INDEX IF NOT EXISTS idx_stok_gudang_kategori ON stok_gudang(kategori);

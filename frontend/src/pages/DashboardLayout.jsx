@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
+  ArrowDownLeft,
   Boxes,
   Calculator,
   ClipboardList,
@@ -15,6 +16,7 @@ import api from '../api/client';
 import OverviewTab from './dashboard/OverviewTab';
 import OrdersTab from './dashboard/OrdersTab';
 import HppTab from './dashboard/HppTab';
+import IncomesTab from './dashboard/IncomesTab';
 import ExpensesTab from './dashboard/ExpensesTab';
 import InventoryTab from './dashboard/InventoryTab';
 import ReportsTab from './dashboard/ReportsTab';
@@ -23,6 +25,7 @@ const TABS = [
   { id: 'overview', label: 'Ringkasan', icon: LayoutDashboard },
   { id: 'orders', label: 'Orderan (PO)', icon: ClipboardList },
   { id: 'hpp', label: 'Hitung HPP', icon: Calculator },
+  { id: 'incomes', label: 'Pemasukan', icon: ArrowDownLeft },
   { id: 'expenses', label: 'Arus Keluar', icon: Receipt },
   { id: 'inventory', label: 'Gudang & Kas', icon: Boxes },
   { id: 'reports', label: 'Laporan', icon: FileText },
@@ -71,9 +74,11 @@ export default function DashboardLayout() {
       <header className="sticky top-0 z-30 border-b border-[#E2E8F0] bg-white/95 backdrop-blur-sm">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <Link to="/" className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1C30A3] font-mono text-xs font-bold text-white shadow-sm">
-              RS
-            </span>
+            <img
+              src="/logo-rumahsablon.jpg"
+              alt="Logo rumahsablon.2012"
+              className="h-9 w-9 rounded-xl object-contain bg-[#1a1818] shadow-sm"
+            />
             <div>
               <div className="font-display text-base font-bold tracking-tight text-[#0E1A5C] sm:text-lg">
                 rumahsablon.2012
@@ -158,6 +163,12 @@ export default function DashboardLayout() {
               />
             )}
             {activeTab === 'hpp' && <HppTab />}
+            {activeTab === 'incomes' && (
+              <IncomesTab
+                cashAccounts={summary?.cashAccounts || []}
+                onDataChanged={fetchSummary}
+              />
+            )}
             {activeTab === 'expenses' && (
               <ExpensesTab
                 cashAccounts={summary?.cashAccounts || []}
@@ -177,7 +188,7 @@ export default function DashboardLayout() {
       </main>
 
       {/* Mobile Bottom Bar (Finora-style) */}
-      <nav className="fixed bottom-0 left-0 right-0 z-30 grid grid-cols-6 border-t border-[#E2E8F0] bg-white/95 px-1 py-1.5 backdrop-blur-sm md:hidden">
+      <nav className="fixed bottom-0 left-0 right-0 z-30 grid grid-cols-7 border-t border-[#E2E8F0] bg-white/95 px-1 py-1.5 backdrop-blur-sm md:hidden">
         {TABS.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;

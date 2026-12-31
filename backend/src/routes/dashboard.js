@@ -62,6 +62,10 @@ router.get('/summary', async (req, res, next) => {
       'SELECT COALESCE(SUM(nominal), 0) AS total FROM pembayaran_po WHERE tanggal_bayar LIKE $1',
       [`${currentMonthPrefix}%`]
     );
+    const { rows: monthlyManualIncRows } = await query(
+      'SELECT COALESCE(SUM(nominal), 0) AS total FROM pemasukan_manual WHERE tanggal_pemasukan LIKE $1',
+      [`${currentMonthPrefix}%`]
+    );
 
     const { rows: recentPayments } = await query(
       `SELECT p.id, p.nominal AS amount, p.jenis_pembayaran AS category, p.tanggal_bayar AS date,
@@ -71,6 +75,13 @@ router.get('/summary', async (req, res, next) => {
        ORDER BY p.tanggal_bayar DESC, p.id DESC LIMIT 5`
     );
 
+    const { rows: recentManualIncomes } = await query(
+      `SELECT id, nominal AS amount, kategori AS category, tanggal_pemasukan AS date,
+              keterangan AS title, 'IN' AS direction
+       FROM pemasukan_manual
+       ORDER BY tanggal_pemasukan DESC, id DESC LIMIT 5`
+    );
+
     const { rows: recentExpenses } = await query(
       `SELECT id, nominal AS amount, kategori AS category, tanggal_pengeluaran AS date,
               keterangan AS title, 'OUT' AS direction
@@ -78,7 +89,7 @@ router.get('/summary', async (req, res, next) => {
        ORDER BY tanggal_pengeluaran DESC, id DESC LIMIT 5`
     );
 
-    const recentTransactions = [...recentPayments, ...recentExpenses]
+    const recentTransactions = [...recentPayments, ...recentManualIncomes, ...recentExpenses]
       .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : b.id - a.id))
       .slice(0, 8);
 
@@ -97,7 +108,7 @@ router.get('/summary', async (req, res, next) => {
         totalCashBalance,
         totalReceivables,
         monthlyExpenseTotal,
-        monthlyIncomeTotal: monthlyPayRows[0].total,
+        monthlyIncomeTotal: monthlyPayRows[0].total + monthlyManualIncRows[0].total,
       },
       cashAccounts,
       poStats: {

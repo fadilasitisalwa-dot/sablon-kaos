@@ -50,9 +50,11 @@ export default function LoginPage() {
           </div>
 
           <div className="mt-4 flex items-center gap-3 lg:mt-10">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white font-mono text-xs font-bold text-[#1C30A3] shadow-md lg:h-11 lg:w-11 lg:text-sm">
-              RS
-            </span>
+            <img
+              src="/logo-rumahsablon.jpg"
+              alt="Logo rumahsablon.2012"
+              className="h-10 w-10 rounded-xl object-contain bg-[#1a1818] shadow-md lg:h-11 lg:w-11"
+            />
             <div>
               <div className="font-display text-xl font-bold tracking-tight lg:text-2xl">
                 rumahsablon.2012

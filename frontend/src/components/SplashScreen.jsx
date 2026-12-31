@@ -29,6 +29,11 @@ export default function SplashScreen({ onComplete }) {
               transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
               className="text-center"
             >
+              <img
+                src="/logo-rumahsablon.jpg"
+                alt="Logo rumahsablon.2012"
+                className="mx-auto mb-4 h-20 w-20 rounded-2xl object-contain shadow-lg sm:h-24 sm:w-24"
+              />
               <div className="mb-2 flex items-center justify-center gap-2 font-mono text-xs uppercase tracking-[0.25em] text-white/75">
                 <span>BANDUNG WORKSHOP</span>
                 <span>•</span>
