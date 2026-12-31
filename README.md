@@ -50,6 +50,21 @@ Frontend akan berjalan di `http://localhost:5173` dan otomatis meneruskan reques
 
 ---
 
+## Deploy ke Vercel & Supabase
+
+1. **Siapkan Database di Supabase:**
+   - Buat project baru di [Supabase](https://supabase.com).
+   - Buka **Project Settings → Database → Connection string (URI)** dan salin URL **Transaction / Session Pooler** (contoh: `postgresql://postgres.[PROJECT-REF]:[PASSWORD]@aws-0-ap-southeast-1.pooler.supabase.com:6543/postgres`).
+2. **Import Repository ke Vercel:**
+   - Hubungkan repository GitHub ke Vercel (`vercel.json` di root sudah otomatis mengatur build `/frontend` dan serverless function `/api/index.js` untuk `/backend`).
+   - Di **Vercel Project Settings → Environment Variables**, tambahkan:
+     - `DATABASE_URL` = *(URI PostgreSQL dari Supabase)*
+     - `ADMIN_EMAIL` = `admin@rumahsablon2012.id`
+     - `ADMIN_PASSWORD` = `sablon2012`
+   - Klik **Deploy**. Saat `/api/*` pertama kali diakses, tabel PostgreSQL dan data awal otomatis dibuat di Supabase.
+
+---
+
 ## Daftar Endpoint API Utama
 
 - `GET /api/health` — Cek status API & koneksi PostgreSQL

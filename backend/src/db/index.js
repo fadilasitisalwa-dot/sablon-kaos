@@ -15,9 +15,15 @@ types.setTypeParser(1700, (val) => parseFloat(val));
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+const connectionString =
+  process.env.DATABASE_URL || 'postgresql://postgres:postgres@localhost:5432/rumahsablon2012';
+
+const isLocalDb =
+  connectionString.includes('localhost') || connectionString.includes('127.0.0.1');
+
 const pool = new Pool({
-  connectionString:
-    process.env.DATABASE_URL || 'postgresql://postgres:postgres@localhost:5432/rumahsablon2012',
+  connectionString,
+  ssl: isLocalDb ? false : { rejectUnauthorized: false },
 });
 
 export async function query(text, params = []) {

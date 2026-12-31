@@ -20,19 +20,45 @@ const PORT = process.env.PORT || 4000;
 app.use(cors());
 app.use(express.json());
 
+let initPromise = null;
+async function ensureInitialized() {
+  if (!initPromise) {
+    initPromise = (async () => {
+      await initSchema();
+      const { rows } = await query('SELECT COUNT(*)::int AS cnt FROM akun_kas');
+      if (rows[0].cnt === 0) {
+        await seedDatabase();
+      }
+    })().catch((err) => {
+      initPromise = null;
+      throw err;
+    });
+  }
+  return initPromise;
+}
+
+app.use('/api', async (req, res, next) => {
+  try {
+    await ensureInitialized();
+    next();
+  } catch (err) {
+    next(err);
+  }
+});
+
 app.get('/api/health', async (req, res) => {
   try {
     await query('SELECT 1');
     res.json({
       status: 'OK',
-      database: 'PostgreSQL',
+      database: 'PostgreSQL / Supabase',
       service: 'rumahsablon.2012-api',
       timestamp: new Date().toISOString(),
     });
   } catch (err) {
     res.status(500).json({
       status: 'ERROR',
-      database: 'PostgreSQL',
+      database: 'PostgreSQL / Supabase',
       error: err.message,
     });
   }
@@ -52,21 +78,18 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: 'Terjadi kesalahan pada server rumahsablon.2012' });
 });
 
-async function startServer() {
-  try {
-    await initSchema();
-    const { rows } = await query('SELECT COUNT(*)::int AS cnt FROM akun_kas');
-    if (rows[0].cnt === 0) {
-      await seedDatabase();
-    }
-    app.listen(PORT, () => {
-      console.log(`rumahsablon.2012 API (PostgreSQL) berjalan di http://localhost:${PORT}`);
+if (!process.env.VERCEL) {
+  ensureInitialized()
+    .then(() => {
+      app.listen(PORT, () => {
+        console.log(`rumahsablon.2012 API (PostgreSQL) berjalan di http://localhost:${PORT}`);
+      });
+    })
+    .catch((err) => {
+      console.error('Gagal menghubungkan ke PostgreSQL:', err.message);
+      console.error('Pastikan PostgreSQL/Supabase berjalan dan DATABASE_URL sudah sesuai.');
+      process.exit(1);
     });
-  } catch (err) {
-    console.error('Gagal menghubungkan ke PostgreSQL:', err.message);
-    console.error('Pastikan PostgreSQL berjalan dan DATABASE_URL di backend/.env sudah sesuai.');
-    process.exit(1);
-  }
 }
 
-startServer();
+export default app;
